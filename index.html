@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="block" data-motion="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f3">
+  <meta name="page-type" content="software">
+  <meta name="author" content="TRACE">
+  <title>TRACE · 个人终端</title>
+  <meta name="description" content="TRACE 沿线档案。在雪线、海岸与赤沙之间换乘，探索三维地形、机械模型、动态海报和沿线影像。">
+  <meta property="og:title" content="TRACE · 个人终端">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="在雪线、海岸与赤沙之间换乘，探索三维地形、机械模型、动态海报和沿线影像。">
+  <meta property="og:image" content="./media/visual/coast-art.webp">
+  <link rel="icon" type="image/svg+xml" href="./media/icons/mark.svg">
+  <link rel="preload" as="image" href="./media/visual/coast-art.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./dist/paper.css">
+  <link rel="stylesheet" href="./src/base.css">
+  <link rel="stylesheet" href="./src/screens.css">
+  <link rel="stylesheet" href="./src/overlays.css">
+  <link rel="stylesheet" href="./src/motion.css">
+  <link rel="stylesheet" href="./src/atlas.css">
+  <link rel="stylesheet" href="./src/compass.css">
+  <link rel="stylesheet" href="./src/landscape.css">
+  <link rel="stylesheet" href="./src/printing.css">
+  <link rel="stylesheet" href="./src/rotor.css">
+  <link rel="stylesheet" href="./src/bench.css">
+  <link rel="stylesheet" href="./src/folding.css">
+  <link rel="stylesheet" href="./src/press.css">
+  <link rel="stylesheet" href="./src/proofing.css">
+  <link rel="stylesheet" href="./src/pass.css">
+  <link rel="stylesheet" href="./src/camera.css">
+  <link rel="stylesheet" href="./src/negatives.css">
+  <link rel="stylesheet" href="./src/manual.css">
+  <link rel="stylesheet" href="./src/transect.css">
+  <link rel="stylesheet" href="./src/line.css">
+  <link rel="stylesheet" href="./src/wayfinding.css">
+  <link rel="stylesheet" href="./src/workshop.css">
+  <link rel="stylesheet" href="./src/log.css">
+  <link rel="stylesheet" href="./src/flight-deck.css">
+  <link rel="stylesheet" href="./src/route.css">
+  <script id="public-records" type="application/json">[]</script>
+  <script defer src="./dist/app.js"></script>
+</head>
+<body id="app" data-page="home">
+  <header class="nav">
+    <a href="#main" class="skip skip-link">跳到主要内容</a>
+    <button class="mark" data-open="profile" aria-label="个人档案" title="个人档案">
+      <img src="./media/icons/mark.svg" width="52" height="52" alt="">
+      <span><b>TRACE</b><small>个人档案 <i data-icon="expand"></i></small></span>
+    </button>
+    <nav class="rail" aria-label="主导航" data-opened="false">
+      <div class="nav-shade" aria-hidden="true"></div>
+      <div class="compass">
+        <div class="wings" aria-hidden="true">
+          <svg class="protractor" viewBox="-220 -36 440 268"></svg>
+          <div class="arm"><i></i><u></u></div>
+          <div class="hub-readout"></div>
+        </div>
+        <button class="nav-trigger" aria-keyshortcuts="T N" aria-expanded="false" aria-controls="sections terminal" aria-haspopup="dialog" aria-label="栏目导航，点按打开转盘，拖动快速选择" title="栏目转盘 (T) · 拖动快速选择 (N)">
+          <i class="navigator" aria-hidden="true"><svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0-12v4M0 8v4M-12 0h4M8 0h4M-8.5-8.5l2 2M8.5 8.5l-2-2M-8.5 8.5l2-2M8.5-8.5l-2 2"/></svg><i></i></i>
+          <span>导航</span><i data-icon="down"></i>
+        </button>
+        <div class="rail-items" id="sections">
+          <a draggable="false" href="#home" aria-label="首页" data-link="home" aria-current="page"><i data-icon="home"></i><b>首页</b><small aria-hidden="true">HOME</small></a>
+          <a draggable="false" href="#projects" aria-label="项目档案" data-link="projects"><i data-icon="projects"></i><b>项目</b><small aria-hidden="true">PROJECTS</small></a>
+          <a draggable="false" href="#ideas" aria-label="灵感手记" data-link="ideas"><i data-icon="ideas"></i><b>灵感</b><small aria-hidden="true">IDEAS</small></a>
+          <a draggable="false" href="#gallery" aria-label="影像记录" data-link="gallery"><i data-icon="gallery"></i><b>影像</b><small aria-hidden="true">GALLERY</small></a>
+          <a draggable="false" href="#log" aria-label="信息终端" data-link="log"><i data-icon="log"></i><b>终端</b><small aria-hidden="true">LOG</small></a>
+        </div>
+      </div>
+    </nav>
+    <div class="utilities" role="group" aria-label="界面工具">
+      <span class="local-time"><span class="running" aria-hidden="true"></span><time id="time"></time></span>
+      <button class="icon-button route-sound" aria-label="界面音效" aria-pressed="false" aria-keyshortcuts="M" title="界面音效 (M)"><i data-icon="muted"></i></button>
+      <button class="icon-button cleaner" data-action="clean" aria-label="隐藏界面" title="隐藏界面 (X)"><i data-icon="hide"></i></button>
+      <button class="icon-button" data-open="settings" aria-label="终端设置" title="终端设置与操作指南 (?)"><i data-icon="settings"></i></button>
+    </div>
+    <p class="sr" role="status" id="announce"></p>
+  </header>
+  <main id="main" tabindex="-1">
+      <section id="home" data-climate="02" class="screen hero current scenic" data-enter="off" aria-labelledby="route-title">
+        <div class="route-view">
+          <div class="route-art" data-tilt>
+            <img src="./media/visual/scene-01.webp" draggable="false" alt="">
+            <img src="./media/visual/coast-art.webp" draggable="false" fetchpriority="high" alt="">
+            <img src="./media/visual/scene-03.webp" draggable="false" alt="">
+          </div>
+          <div class="route-intro">
+            <p class="route-code"><b>STATION <span data-location-id></span></b><i></i><span lang="en"></span></p>
+            <h1 id="route-title" data-location-name="full"></h1>
+            <p class="route-story"></p>
+            <div class="route-actions">
+              <a href="#home" class="enter-site"><i data-icon="drawing"></i>探索地形<i data-icon="fast"></i></a>
+              <a href="#home/map" aria-keyshortcuts="G" title="全线地图 (G)"><i data-icon="contour"></i>全线地图</a>
+            </div>
+          </div>
+          <a href="#gallery" class="route-pin" aria-label="查看本站影像">
+            <i data-icon="gallery"></i><span></span><i data-icon="expand"></i>
+          </a>
+          <div class="route-foot">
+            <div class="route-stops" role="group" aria-label="切换沿线站点"></div>
+            <div class="route-index">
+              <span aria-hidden="true"><b data-location-id></b> / 03</span>
+              <button data-cycle="-1" aria-label="上一站"><i data-icon="prev"></i></button>
+              <button data-cycle="1" aria-label="下一站"><i data-icon="next"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="scene-viewport">
+          <div class="plot" aria-hidden="true">
+            <div class="chart-paper"></div>
+            <div class="heliograph" data-tilt>
+              <div class="sun-ring"></div><div class="sun"></div>
+              <svg viewBox="-280 -280 560 560"></svg>
+              <span class="sun-cursor"></span>
+            </div>
+            <b class="station-letter">01</b>
+            <svg class="sea-orbit" viewBox="-500 -196 1000 392" fill="none" aria-hidden="true">
+              <g class="arc-orbit">
+                <ellipse rx="458" ry="78" stroke="currentColor" stroke-width=".82" stroke-dasharray="1 4.5" opacity=".57"/>
+                <ellipse rx="465" ry="84" stroke="white" stroke-width="2"/>
+                <ellipse rx="477" ry="94" pathLength="1000" stroke="currentColor" stroke-width="1" opacity=".44"/>
+                <ellipse rx="483" ry="101" stroke="white" stroke-width="3.4"/>
+                <ellipse rx="482" ry="98" pathLength="1000" class="orbit-glow" stroke-width="4.1" stroke-dasharray="179 35 24 6 101 162 228 41 26 198"/>
+                <ellipse rx="486" ry="106" stroke="currentColor" stroke-width=".94" opacity=".43" stroke-dasharray="4.6 8.6"/>
+                <ellipse rx="463" ry="76" pathLength="1000" class="orbit-advance" stroke-width="4" stroke-dasharray="12 172 4 12 29 121 3 647"/>
+                <path d="M-359 -116h44m17 0h6M124 112h59m6 0h12" class="orbit-glow" stroke-width="6"/>
+                <path d="M-512 -33h126M-278 22H281M321 -34h123" stroke="currentColor" opacity=".39"/>
+              </g>
+            </svg>
+            <svg class="registration" width="100%" height="100%"></svg>
+            <div class="ordinate"><i></i></div>
+          </div>
+          <div class="site-drawing">
+            <div class="diorama" role="group" tabindex="0" aria-label="立体建筑总图。拖动观察，按 W A S D 旋转，双击或按 Home 回正">
+              <img class="site-still" width="2976" height="1488" draggable="false" alt="雪线观测站白模" src="./media/models/site-01.webp" fetchpriority="high">
+            </div>
+            <div class="proof-shutter" aria-hidden="true"><span></span></div>
+          </div>
+          <div id="ground-map">
+            <div class="landform" aria-hidden="true"></div>
+            <div class="map-touch" role="slider" aria-label="地形旋转角度" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" tabindex="0" hidden></div>
+            <div class="map-signs" role="group" aria-label="全线站点" hidden></div>
+          </div>
+        </div>
+        <div class="wrap home-hud">
+          <div class="chart-head" hidden>
+            <h2>全线地形</h2>
+            <div class="chart-actions">
+              <button data-open="transect" title="剖面制图 (V)"><i data-icon="contour"></i>剖面制图</button>
+              <button class="sat-view" aria-label="航测俯视" aria-keyshortcuts="O" aria-pressed="false" title="切换航测俯视 (O)"><i data-icon="overflight"></i><b>俯视</b></button>
+            </div>
+          </div>
+          <div class="home-info">
+            <a class="route-back" href="#home/route"><i data-icon="arrow"></i>沿线总览</a>
+            <h1 id="home-h"><img src="./media/icons/wordmark.svg" width="496" height="100" alt="TRACE"><span class="sr"> 沿线档案</span></h1>
+            <p class="byline"><i class="signal"></i><b>沿线档案</b><span aria-hidden="true"></span><span lang="en">TERRAIN &amp; MOTION</span></p>
+            <a class="btn launch" href="#log" aria-keyshortcuts="J" aria-label="信息终端"><i data-icon="log"></i><strong>信息终端</strong><kbd aria-hidden="true">J</kbd><i data-icon="fast"></i></a>
+          </div>
+          <div class="slice-rule" hidden>
+            <label for="stratum-gap"><i data-icon="layers"></i>层间距 <output for="stratum-gap">68%</output></label>
+            <input type="range" id="stratum-gap" min="0" max="100" value="68" aria-label="剖层间距">
+            <span>横拖旋转 · 竖拖分层</span>
+          </div>
+          <div class="studio-tools">
+            <button class="terrain-toggle dock-button" aria-keyshortcuts="G" data-shade="map" aria-controls="ground-map" aria-pressed="false" title="全线地形 (G)">
+              <i data-icon="contour"></i><b>全线地形</b><i data-icon="expand"></i>
+            </button>
+            <div class="scene-picker">
+              <div class="site-ruler" tabindex="0" role="slider" aria-label="拖动切换站点" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="雪线观测站">
+                <div aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+              </div>
+              <div class="stop-names" role="group" aria-label="沿线站点"></div>
+              <span class="sr" aria-live="polite"><span id="scene-n" data-location-id></span> <span id="scene-name" data-location-name="full"></span></span>
+            </div>
+            <div class="atlas-views">
+              <button class="dock-button" data-tray="building" aria-expanded="false" aria-controls="building"><i data-icon="drawing"></i><b>模型工具</b><i data-icon="down"></i></button>
+              <div class="map-tools" hidden>
+                <button class="reset-landform dock-button" aria-label="地形回正" title="地形回正"><i data-icon="reset"></i><b>回正</b><span aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div class="tool-drawer" id="building" role="group" aria-label="模型工具" hidden>
+              <div class="render-tools" role="group" aria-label="模型视图">
+                <button data-shade="white" aria-label="白模视图" aria-pressed="true" title="白模视图"><i data-icon="solid"></i><b>白模</b></button>
+                <button data-shade="ink" aria-label="线稿视图" aria-pressed="false" title="线稿视图 (L)"><i data-icon="drawing"></i><b>线稿</b></button>
+                <button class="inspect-site" aria-pressed="false" title="放大查看建筑 (+)"><i data-icon="magnifier"></i><b>近观</b></button>
+                <button class="slice-toggle" data-shade="cut" aria-pressed="false" aria-label="拆分地层" title="拆分地层 (C)"><i data-icon="layers"></i><b>分层</b></button>
+              </div>
+              <div class="site-tools">
+                <i data-icon="orbit" aria-hidden="true"></i><b>拖动旋转</b>
+                <span aria-hidden="true">012°</span>
+                <button class="reset-site" aria-label="建筑回正" title="建筑回正"><i data-icon="reset"></i>回正</button>
+              </div>
+              <button class="make-section" data-open="transect"><i data-icon="contour"></i>剖面制图<i data-icon="next"></i></button>
+            </div>
+          </div>
+          <div id="scene-reel" role="group" aria-label="沿线底片" hidden></div>
+        </div>
+      </section>
+
+      <section id="projects" class="screen exhibit" aria-labelledby="projects-h" hidden inert>
+        <div class="wrap">
+          <h2 class="section-head" id="projects-h"><i aria-hidden="true"></i>项目档案</h2>
+          <div class="spec-paper" aria-hidden="true"><div></div></div>
+          <div class="model-stage">
+            <div class="bench" aria-hidden="true">
+              <span class="bench-number" aria-hidden="true"></span>
+              <canvas class="bench-blueprint"></canvas>
+              <div class="orientation"><span></span><i></i><span></span></div>
+            </div>
+            <div class="axis" aria-hidden="true"><div class="tick-ring"></div></div>
+            <div id="model-view" role="group" tabindex="0" aria-label="三维模型。拖动或按 W、A、S、D 旋转。滚轮、双指或加减键缩放。按住 Shift 拖动平移。双击复位。">
+              <div class="model-print" aria-hidden="true" hidden></div>
+              <img id="model-still" width="1280" height="1280" alt="光学记录仪预览" hidden>
+            </div>
+            <div class="assembly-index" role="group" aria-label="零件检视" hidden>
+              <svg class="assembly-lines" aria-hidden="true"></svg>
+            </div>
+            <div class="model-travel" hidden>
+              <label for="travel">拆解行程</label>
+              <a class="drive-paper" href="#ideas" hidden><span></span><i data-icon="expand"></i></a>
+              <input id="travel" type="range" min="0" max="100" step="1" value="100" aria-label="零件拆解行程">
+              <output for="travel" aria-live="off">100%</output>
+              <button type="button" class="drive-reset" aria-label="恢复演示值" title="恢复演示值" hidden><i data-icon="reset"></i></button>
+            </div>
+            <div class="drag-note"><i data-icon="spin"></i><span>拖动旋转</span>
+              <button class="model-scale" title="还原比例 (0)" aria-label="还原显示比例" hidden><output></output><i data-icon="reset"></i></button>
+            </div>
+          </div>
+          <div class="model-info">
+            <h3 id="model-title"></h3>
+            <div class="model-label"><span class="signal"></span><span>演示模型</span><span id="unit-code"></span></div>
+            <div class="model-select">
+              <div><b id="model-cn"></b><a href="#home" data-atlas title="在全线地形上查看" id="model-num"><span data-location-id></span><b data-location-name="full"></b><i data-icon="expand"></i></a></div>
+            </div>
+            <p id="model-description"></p>
+            <div class="model-buttons">
+              <button data-model="parts" aria-pressed="false" title="分解零件 (C)"><i data-icon="layers"></i><span>分解零件</span></button>
+              <button class="tray-key" data-tray="instrument" aria-controls="instrument" aria-expanded="false"><i data-icon="orbit"></i><b>视角工具</b><i data-icon="down"></i></button>
+            </div>
+            <div id="instrument" class="tool-drawer" role="group" aria-label="视角工具" hidden>
+              <div class="orthographic">
+                <button class="cube-key" data-open="projections" title="选择标准视角 (V)" aria-label="选择标准视角" aria-controls="projections" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="axis-cube" aria-hidden="true"></span><span>六面图</span>
+                </button>
+              </div>
+              <button data-model="auto" aria-pressed="true"><i data-icon="pause"></i><span>暂停自转</span></button>
+              <button data-model="cloud" aria-pressed="false" title="点云显示 (L)"><i data-icon="cloud"></i>点云</button>
+              <button data-model="reset" aria-label="重置视角" title="重置视角 (R)"><i data-icon="reset"></i>复位</button>
+            </div>
+          </div>
+          <div class="model-bottom">
+            <button class="proof-return" aria-label="恢复原图" hidden><i data-icon="reset"></i>恢复原图</button>
+            <div class="dots" id="model-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ideas" class="screen notebook" aria-labelledby="ideas-h" hidden inert>
+        <div class="wrap">
+          <h2 class="section-head" id="ideas-h"><i aria-hidden="true"></i>灵感手记</h2>
+          <div class="print-bed" aria-hidden="true" data-tilt>
+            <div class="press-film"></div>
+            <div class="print-shadow"></div><div class="print-roller"></div>
+            <svg class="print-datum" viewBox="0 0 960 900"></svg>
+            <div class="press-legend"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="idea-panel">
+            <h3 id="idea-name"></h3>
+            <div class="idea-kicker"><span id="idea-en"></span>
+              <a class="compact-stop" href="#home" title="在全线地形上查看" data-atlas><span data-location-id></span><b data-location-name="full"></b><i data-icon="expand"></i></a>
+              <button class="original-ridge" hidden><i data-icon="reset"></i>恢复原版</button></div>
+            <p class="compact-note"></p>
+            <div class="ink-tools">
+              <button class="action" id="poster-open" title="查看海报 (X)"><span>查看海报</span><i data-icon="expand"></i></button>
+              <button class="tray-key" data-tray="press-controls" aria-controls="press-controls" aria-expanded="false">
+                <i data-icon="layers"></i><b>印刷工具</b><i data-icon="down"></i>
+              </button>
+              <div class="tool-drawer" id="press-controls" role="group" aria-label="印刷工具" hidden>
+                <div class="ink-param">
+                  <button class="ink-play" type="button"><i data-icon="play"></i></button>
+                  <div>
+                    <div class="ink-setting"><label for="exposure"></label><output for="exposure"></output></div>
+                    <input type="range" min="0" max="100" step="1" id="exposure">
+                  </div>
+                </div>
+                <button class="ink-split" type="button" aria-pressed="false" title="拆分印版 (C)"><i data-icon="layers"></i><span>拆分印版</span></button>
+              </div>
+            </div>
+          </div>
+          <svg class="registration-rays" aria-hidden="true"></svg>
+          <div class="poster-deck" aria-hidden="true"></div>
+          <div class="press-sections" role="group" aria-label="单独查看印版" hidden>
+            <button data-ink="0" aria-pressed="false" title="底纸 (1)"><i></i>底纸</button>
+            <button data-ink="1" aria-pressed="false" title="图形 (2)"><i></i>图形</button>
+            <button data-ink="2" aria-pressed="false" title="字版 (3)"><i></i>字版</button>
+            <button class="join-plates">合版</button>
+          </div>
+          <div class="idea-bottom">
+            <div class="idea-count sr" aria-label="海报页码"><b>01</b><span></span>08</div>
+            <a class="press-stop" href="#home" title="在全线地形上查看" data-atlas>
+              <span data-location-id></span><b data-location-name="full"></b><i data-icon="expand"></i>
+            </a>
+            <div class="study-items" role="group" aria-label="选择海报"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" data-stock="raw" class="screen lens" aria-labelledby="gallery-h" hidden inert>
+        <div class="wrap">
+          <div id="viewfinder"><div class="film" data-tilt></div><div class="af-lock" hidden></div><div class="grid-lines" hidden></div></div>
+          <div class="gallery-hud">
+            <h2 class="section-head" id="gallery-h"><i aria-hidden="true"></i>影像记录</h2>
+            <div class="contact-ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+            <div class="light-track" hidden>
+              <div class="compare-grip" tabindex="0" role="slider" aria-label="剪影占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" title="左右拖动，双击切换全幅"><i data-icon="prev"></i><i data-icon="next"></i></div>
+            </div>
+            <div class="shot-index"><small><span id="stock-name" title="AI 生成的虚构地景">虚构地景</span><span aria-hidden="true"> / </span><span id="photo-num"></span></small><a href="#home" title="在全线地形上查看" data-atlas><h3 id="photo-name"></h3><i data-icon="expand"></i></a></div>
+            <button class="tray-key" data-tray="camera-palette" aria-controls="camera-palette" aria-expanded="false">
+              <i data-icon="aperture"></i><b>取景工具</b><i data-icon="down"></i>
+            </button>
+            <div class="tool-drawer" id="camera-palette" role="group" aria-label="取景工具" hidden>
+              <div class="stock-switch" role="group" aria-label="底片效果">
+              <button data-film="raw" aria-pressed="true" title="原片 (L)"><i data-icon="gallery"></i>原片</button>
+              <button data-film="depth" aria-pressed="false" title="多层景深 (L)"><i data-icon="layers"></i>景深</button>
+              <button data-film="compare" aria-pressed="false" title="拖动对照剪影 (C)"><i data-icon="split"></i>对照</button>
+              <button data-film="press" aria-pressed="false" title="全幅剪影"><i data-icon="contour"></i>剪影</button>
+            </div>
+            <div class="view-tools">
+              <button class="icon-button" data-action="artwork" aria-pressed="false" aria-label="查看海岸原画" title="查看 2.1 原画 (B)" hidden><i data-icon="artfilm"></i><b>原画</b></button>
+              <button class="stack-key" data-open="negatives" aria-label="拆分底片" title="拆分底片 (V)" disabled><i data-icon="layers"></i><b>拆片</b></button>
+              <button class="icon-button" data-action="grid" aria-label="构图网格" aria-pressed="false" title="构图网格 (G)"><i data-icon="grid"></i><b>网格</b></button>
+              <button class="icon-button" data-action="resetZoom" aria-label="重置取景" title="重置取景 (R)"><i data-icon="reset"></i><b>复位</b></button>
+            </div>
+            <div class="zoom-control"><button class="icon-button" data-zoom="-1" aria-label="缩小"><i data-icon="minus"></i></button><div><output for="zoom" id="zoom-value">1.0×</output><input type="range" min="1" max="3" step="0.1" value="1" id="zoom" aria-label="取景倍率"></div><button class="icon-button" data-zoom="1" aria-label="放大"><i data-icon="add"></i></button></div>
+            </div>
+            <div class="filmstrip" role="group" aria-label="切换站点"></div>
+            <button type="button" class="shutter" data-open="capture" aria-label="拍下取景" title="拍下取景 (S)" disabled><i data-icon="exposure"></i></button>
+          </div>
+        </div>
+      </section>
+      <section id="log" class="screen logbook" aria-labelledby="log-h" hidden inert>
+        <div class="wrap">
+          <h2 class="section-head" id="log-h"><i aria-hidden="true"></i>信息终端</h2>
+          <div class="log-station">
+            <canvas class="log-topology" aria-hidden="true"></canvas>
+            <div class="log-datum" aria-hidden="true"><i></i></div>
+            <span class="log-letter" aria-hidden="true">LOG</span>
+            <button type="button" class="log-device" aria-label="记录仪试打，不写入随记" title="试打纸带，不写入随记" disabled>
+              <span class="log-lens" aria-hidden="true"></span>
+              <span class="log-proof" aria-hidden="true"><i data-icon="log"></i>试打</span>
+            </button>
+          </div>
+          <a class="log-stop" href="#home" data-atlas title="在全线地形上查看">
+            <span data-location-id></span><b data-location-name="full"></b><i data-icon="expand"></i>
+          </a>
+          <div class="log-scroll" tabindex="-1">
+            <div class="log-content">
+              <div class="log-desk"></div>
+              <div class="log-feed">
+                <div class="feed-head">
+                  <h3 id="feed-title">公开随记</h3>
+                  <span class="log-count"></span>
+                  <button class="find-note" aria-label="搜索记录" aria-expanded="false" aria-controls="note-filters"><i data-icon="search"></i><span>搜索</span></button>
+                </div>
+                <div id="note-filters" hidden>
+                  <input type="search" id="find-text" placeholder="搜索内容或日期" aria-label="搜索内容或日期" autocomplete="off" maxlength="160">
+                  <select id="find-kind" aria-label="筛选记录">
+                    <option value="all">全部</option><option value="idea">想法</option><option value="rant">吐槽</option>
+                  </select>
+                </div>
+                <ol class="log-list" aria-labelledby="feed-title"></ol>
+                <div class="log-zero" role="status"></div>
+                <button class="log-more" hidden>更早的记录<i data-icon="down"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wipe" aria-hidden="true">
+        <div class="cut-band"><span class="cut-symbol"></span><b class="cut-code"></b></div>
+      </div>
+  </main>
+  <button class="restore" aria-label="恢复界面" data-action="clean" hidden><i data-icon="eye"></i><span>恢复界面</span></button>
+  <dialog id="transect" aria-labelledby="transect-h">
+    <div class="section-newsprint" aria-hidden="true"></div>
+    <div class="section-field">
+      <div class="section-base" aria-hidden="true"><canvas></canvas></div>
+      <div class="section-terrain" aria-hidden="true"></div>
+      <svg viewBox="0 0 1 1" class="section-ink" aria-hidden="true"></svg>
+      <div class="section-touch" tabindex="0" role="group" aria-label="拖动黄面移线，拖动山体旋转，双击回正。按左右键旋转，上下键移动剖线"></div>
+    </div>
+    <header class="section-header">
+      <div><h2 id="transect-h">剖面制图</h2><span><b>A — A′</b></span></div>
+      <div class="section-sites" role="group" aria-label="选择取样地点">
+        <button><small>01</small>雪线观测站</button>
+        <button><small>02</small>海岸环线</button>
+        <button><small>03</small>赤沙阵列</button>
+      </div>
+      <button class="close" aria-label="关闭剖面制图" data-close autofocus><i data-icon="cross"></i></button>
+    </header>
+    <div class="section-pad">
+      <div class="blade-head"><label for="section-line">剖线位置</label><span>SECTION</span></div>
+      <div class="section-row"><output for="section-line">064</output><span>/ 127</span></div>
+      <div class="section-profile" aria-hidden="true">
+        <span>A</span><svg viewBox="0 0 408 126"></svg><span>A′</span>
+      </div>
+      <div class="section-scale"><input aria-label="剖线位置" id="section-line" type="range" min="1" max="127" value="64" step="1"></div>
+      <div class="section-ends"><span>远端</span><span>近端</span></div>
+    </div>
+    <div class="section-footer">
+      <div class="section-views" role="group" aria-label="观察方向">
+        <button data-view="axon"><i data-icon="orbit"></i>轴测</button>
+        <button data-view="front"><i data-icon="layers"></i>平视</button>
+        <button data-view="plan"><i data-icon="contour"></i>俯视</button>
+      </div>
+      <div class="section-help"><i data-icon="orbit"></i>拖动山体旋转　·　拖动黄面移线</div>
+      <button id="imprint" title="将剖线印入灵感手记的山脊海报"><i data-icon="ideas"></i>印成海报<i data-icon="fast"></i></button>
+    </div>
+  </dialog>
+
+  <dialog id="projections" aria-labelledby="orthographic-h">
+    <header><h2 id="orthographic-h">标准视图</h2>
+      <div aria-hidden="true"><span></span><b>ORTHOGRAPHIC</b></div>
+      <button data-close aria-label="关闭视角选择" class="close"><i data-icon="cross"></i></button>
+    </header>
+    <div id="six-views" role="group" aria-label="选择观察方向"></div>
+    <p><i class="signal" aria-hidden="true"></i><span>点按图纸切换视角</span></p>
+  </dialog>
+  <dialog id="terminal" aria-label="栏目导航">
+    <canvas class="terminal-background" aria-hidden="true"></canvas>
+    <div class="terminal-bar">
+      <b><i data-icon="terminal"></i>栏目导航<small aria-hidden="true">NAVIGATION</small></b>
+      <button class="dial-light" type="button" role="switch" aria-label="浅色导航" aria-checked="false" title="切换到浅色导航">
+        <span class="light-trackpad" aria-hidden="true">
+          <span class="light-orb"></span>
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.6 14.3a8.9 8.9 0 0 1-10.9-11A9 9 0 1 0 20.6 14.3Z"/><path fill="currentColor" d="m16 3 .98 2.95L20 7l-3.02.99L16 11l-1-3.01L12 7l3-1.05Z"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.15 2.15m11.3 11.3 2.15 2.15m0-15.6-2.15 2.15m-11.3 11.3-2.15 2.15" stroke-width="2" stroke="currentColor"/></svg>
+        </span>
+      </button>
+      <button data-close aria-label="关闭栏目导航" class="close"><i data-icon="cross"></i></button>
+    </div>
+    <div class="terminal-space">
+      <div class="terminal-world">
+        <div class="dial" role="button" tabindex="0" aria-describedby="dial-instruction">
+          <div class="dial-bed" aria-hidden="true"></div>
+          <div class="dial-axis" aria-hidden="true"></div>
+          <div class="dial-chart" aria-hidden="true"></div>
+          <div class="dial-peak" aria-hidden="true"></div>
+          <div class="cover-glass" aria-hidden="true"></div>
+          <div class="dial-location" aria-hidden="true"></div>
+          <div class="dial-marks" aria-hidden="true"></div>
+          <div class="bearing" aria-hidden="true"><i></i></div>
+          <div class="dial-course" aria-hidden="true"><i></i><span></span><i></i></div>
+          <div class="dial-label"><strong>首页</strong><small aria-hidden="true">HOME</small></div>
+        </div>
+        <div class="orbit left-orbit">
+          <a href="#projects" data-place="0"><i data-icon="projects"></i><b>项目档案</b></a>
+          <a href="#ideas" data-place="1"><i data-icon="ideas"></i><b>灵感手记</b></a>
+          <a href="#gallery" data-place="2"><i data-icon="gallery"></i><b>影像记录</b></a>
+        </div>
+        <div class="orbit right-orbit">
+          <button data-open="profile" data-place="3"><i data-icon="user"></i><b>个人档案</b></button>
+          <a href="#log" data-place="4"><i data-icon="log"></i><b>信息终端</b></a>
+          <a href="#home" data-place="5"><i data-icon="home"></i><b>返回首页</b></a>
+        </div>
+      </div>
+    </div>
+    <div id="dial-instruction"><i data-icon="orbit"></i><span>拖动转盘切换</span><i></i><span>点按中心进入</span></div>
+    <div class="terminal-foot"><span class="terminal-sig"><img src="./media/icons/wordmark.svg" width="496" height="100" alt="TRACE">FIELD TERMINAL</span><div class="keys"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选择</span><span><kbd>Enter</kbd> 确认</span><span><kbd>Esc</kbd> 返回</span></div></div>
+  </dialog>
+  <dialog class="profile" id="profile" aria-labelledby="profile-h">
+    <div class="pass-stage" aria-hidden="true">
+      <canvas class="pass-atlas"></canvas>
+      <div class="pass-print" data-letters="5">TRACE</div>
+      <div class="pass-micro"><i></i><b>FIELD ARCHIVE</b><i></i></div>
+      <div class="pass-target"><svg viewBox="0 0 800 800"></svg></div>
+    </div>
+    <header class="pass-header">
+      <h2 class="section-head" id="profile-h"><i aria-hidden="true"></i>个人档案</h2>
+      <button class="close" data-close aria-label="关闭个人档案" autofocus><i data-icon="cross"></i></button>
+    </header>
+    <canvas class="woven" aria-hidden="true"></canvas>
+    <div class="pass-centre">
+      <div class="carrier">
+        <div class="pass-clip" aria-hidden="true"></div>
+        <button type="button" class="id-badge" aria-label="TRACE 个人档案，点击翻面" aria-pressed="false" aria-describedby="pass-info">
+          <span class="sleeve">
+            <span class="pass-edge"></span>
+            <span class="pass-face pass-front" aria-hidden="true">
+              <span class="pass-eye"></span>
+              <span class="pass-sheet">
+                <span class="pass-label">
+                  <img width="44" height="44" src="./media/icons/mark.svg" alt="" draggable="false">
+                  <span>PERSONAL<br>ARCHIVE</span><b>TR / <span class="pass-id">01</span></b>
+                </span>
+                <span class="pass-picture">
+                  <canvas class="pass-contours"></canvas>
+                  <i class="pass-sun"></i><span class="pass-plane"></span>
+                  <img width="590" height="500" class="pass-model" alt="" draggable="false">
+                  <span class="pass-etch"><img width="590" height="500" alt="" draggable="false"><i></i></span>
+                  <span class="pass-zone"></span>
+                  <span class="pass-chip"><i></i></span>
+                </span>
+                <span class="pass-name"><img width="496" height="100" src="./media/icons/wordmark.svg" alt="TRACE" draggable="false"></span>
+                <span class="pass-caption">FIELD NOTES<i></i>创意编程<i></i>摄影</span>
+                <span class="pass-code"><span class="code-bars"></span><span class="pass-nameplate"></span></span>
+              </span>
+              <span class="pass-seal"><img width="38" height="38" src="./media/icons/mark.svg" alt="" draggable="false"></span>
+            </span>
+            <span class="pass-face pass-back" aria-hidden="true">
+              <span class="pass-eye"></span>
+              <span class="pass-sheet">
+                <span class="pass-series"><b>FIELD NOTES</b><i></i><small>TRACE</small></span>
+                <span class="pass-world"><canvas class="pass-globe" width="740" height="740"></canvas></span>
+                <span class="pass-local"><b></b><small></small></span>
+                <span class="pass-rule"></span>
+                <span class="pass-line">沿着铁路，记录地形、机械与光。</span>
+                <span class="pass-foot"><b></b><i></i><img src="./media/icons/mark.svg" alt="" width="32" height="32" draggable="false"></span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <p id="pass-info" class="sr">沿着铁路，记录地形、机械与光。 按住证件拖动，点击翻面，用方向键切换图样。</p>
+    <div class="pass-controls">
+      <button type="button" class="icon-button" data-pass="-1" aria-label="上一张证件图样"><i data-icon="prev"></i></button>
+      <button type="button" class="turn-pass"><i data-icon="spin"></i><span>翻到背面</span></button>
+      <button type="button" class="icon-button" data-pass="1" aria-label="下一张证件图样"><i data-icon="next"></i></button>
+    </div>
+    <div class="pass-base">
+      <span class="pass-serial"><b>01</b><i></i>03</span>
+      <span class="pass-grip"><i data-icon="orbit"></i>按住拖动</span>
+      <nav class="profile-links" aria-label="浏览作品">
+        <a href="#projects">项目档案<i data-icon="arrow"></i></a>
+        <a href="#ideas">灵感手记<i data-icon="arrow"></i></a>
+        <a href="#gallery">影像记录<i data-icon="arrow"></i></a>
+      </nav>
+    </div>
+  </dialog>
+  <dialog id="negatives" aria-labelledby="neg-h">
+    <div class="stack-bg" aria-hidden="true"><canvas class="glass-map"></canvas></div>
+    <header>
+      <h2 class="section-head" id="neg-h"><i aria-hidden="true"></i>空间底片</h2>
+      <button class="close" data-close aria-label="关闭空间底片"><i data-icon="cross"></i></button>
+      <div class="neg-reel">
+        <button type="button" data-stock-art="color" aria-pressed="true">彩色</button>
+        <button type="button" data-stock-art="ink" aria-pressed="false">剪影</button>
+      </div>
+    </header>
+    <div class="neg-frame" tabindex="0" role="group" aria-label="拖动旋转图层，滚轮调节间距，按数字一至四查看各层">
+      <svg class="tie-lines" aria-hidden="true"><path></path><path></path></svg>
+      <div class="neg-glass"></div>
+      <div class="neg-glass"></div>
+      <div class="neg-glass"></div>
+      <div class="neg-glass"></div>
+      <div class="neg-labels" aria-hidden="true"><i>01</i><i>02</i><i>03</i><i>04</i></div>
+    </div>
+    <div class="stack-footer">
+      <div class="neg-note">
+        <b></b><span><i data-icon="orbit"></i>拖动旋转</span>
+      </div>
+      <div class="neg-index" role="group" aria-label="单独查看图层">
+        <button type="button" data-neg="0"><small>01</small>远景</button>
+        <button type="button" data-neg="1"><small>02</small>标绘</button>
+        <button type="button" data-neg="2"><small>03</small>设施</button>
+        <button type="button" data-neg="3"><small>04</small>近景</button>
+      </div>
+      <div class="neg-spacing">
+        <label for="neg-range">层间距 <output for="neg-range">80%</output></label>
+        <input id="neg-range" type="range" min="0" max="100" step="1" value="80" aria-label="底片层间距">
+        <button type="button" class="toggle-neg">合片</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="capture" aria-labelledby="capture-h">
+    <h2 class="section-head" id="capture-h"><i aria-hidden="true"></i>即时成像</h2>
+    <button class="close" data-close aria-label="关闭相纸"><i data-icon="cross"></i></button>
+    <div class="ink-number" aria-hidden="true"></div>
+    <div class="lightbox">
+      <div class="instant" hidden>
+        <div class="emulsion">
+          <canvas id="contact-print" width="1" height="1" role="img" aria-label="相纸预览" hidden></canvas>
+          <span class="gloss" aria-hidden="true"></span>
+        </div>
+        <div class="paper-clamp" aria-hidden="true"></div>
+      </div>
+      <p class="print-status" role="status">正在显影</p>
+    </div>
+    <div class="capture-foot">
+      <div class="print-meta"></div>
+      <div class="print-actions">
+        <button type="button" data-save="plain"><i data-icon="save"></i>保存画面</button>
+        <button type="button" data-save="mounted"><i data-icon="save"></i>保存相纸</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="panel settings" id="settings" aria-labelledby="settings-h">
+    <header><h2 id="settings-h"><i data-icon="settings"></i>终端设置</h2><button class="close" data-close aria-label="关闭设置"><i data-icon="cross"></i></button></header>
+    <section class="manual" aria-label="操作指南">
+      <div class="manual-print">
+        <canvas width="700" height="700" aria-hidden="true"></canvas>
+        <span class="chapter-no" aria-hidden="true"></span>
+        <div class="manual-sample" aria-hidden="true"></div>
+        <h3>操作指南</h3>
+        <div class="manual-input" role="group" aria-label="选择操作方式">
+          <button type="button" data-guide-mode="key" aria-pressed="true">按键</button>
+          <button type="button" data-guide-mode="hand" aria-pressed="false">触控</button>
+        </div>
+      </div>
+      <div class="guide-nav" role="group" aria-label="选择指南章节">
+        <button data-guide-page="0">首页</button>
+        <button data-guide-page="1">项目</button>
+        <button data-guide-page="2">灵感</button>
+        <button data-guide-page="3">影像</button>
+        <button data-guide-page="4">终端</button>
+        <button data-guide-page="5">通用</button>
+      </div>
+      <div class="shortcuts" aria-live="polite"></div>
+      <button class="to-settings" type="button"><i data-icon="prev"></i>返回设置</button>
+    </section>
+    <div class="setting-body">
+      <label><span id="sound-label">界面音效</span><input class="switch" id="audio" type="checkbox"></label>
+      <label>减少动态效果<input class="switch" id="reduce" type="checkbox"></label>
+      <label>鼠标视差<input class="switch" id="parallax" type="checkbox"></label>
+      <button class="full-mode" data-action="fullscreen" aria-label="切换全屏" title="切换全屏 (F)"><span>进入全屏</span><i data-icon="full"></i></button>
+      <div class="binding">
+        <button class="to-guide" type="button"><i data-icon="contacts"></i>操作指南<i data-icon="next"></i></button>
+        <small><i></i> TRACE <span>/</span> V3.0</small>
+        <span class="show-help"><kbd>?</kbd> 开关指南</span>
+      </div>
+      <button class="action" data-close>完成<i data-icon="check"></i></button>
+    </div>
+  </dialog>
+  <dialog id="poster" aria-label="灵感海报大图">
+    <div class="proof-tag"><small></small><b></b></div>
+    <div class="full-poster"></div>
+    <div class="proof-line" aria-hidden="true"><div></div><i></i></div>
+    <div class="loupe" hidden aria-hidden="true"><div><div class="lens-paper"></div></div><i></i><b>3×</b></div>
+    <div class="proof-tools">
+      <button type="button" class="loupe-key" aria-pressed="false" title="校样镜 (Z)"><i data-icon="magnifier"></i>校样镜</button>
+      <button type="button" class="print-save" title="保存 2000 × 2800 PNG"><i data-icon="save"></i>保存图样</button>
+    </div>
+    <span role="status" class="save-result" hidden></span>
+    <button class="close" data-close aria-label="关闭大图"><i data-icon="cross"></i></button>
+    <div class="round-set"><button data-cycle="-1" aria-label="上一幅"><i data-icon="prev"></i></button><button data-cycle="1" aria-label="下一幅"><i data-icon="next"></i></button></div>
+  </dialog>
+  <noscript>请开启 JavaScript 以使用交互终端。</noscript>
+</body>
+</html>
