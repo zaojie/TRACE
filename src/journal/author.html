@@ -1,0 +1,74 @@
+<form class="compose" autocomplete="off" novalidate>
+  <div class="journal-mast">
+    <div class="note-mode" role="group" aria-label="记录类型">
+      <button type="button" data-kind="idea" aria-pressed="true"><i data-icon="ideas"></i>想法</button>
+      <button type="button" data-kind="rant" aria-pressed="false"><i data-icon="rant"></i>吐槽</button>
+    </div>
+    <button class="manage-notes" type="button" data-open="local-data" aria-label="本机数据与隐私" title="本机数据与隐私"><i data-icon="database"></i>本机数据</button>
+  </div>
+  <div class="type-bed">
+    <label class="sr" for="note-text">随记正文</label>
+    <textarea id="note-text" placeholder="此刻在想什么？" spellcheck="false" autocorrect="off" maxlength="4000" rows="4" aria-describedby="note-location visibility-tip"></textarea>
+    <div class="note-position">
+      <span id="note-location"><i data-icon="pin"></i><span></span></span>
+      <span class="word-count"></span>
+    </div>
+  </div>
+  <div class="note-foot">
+    <span class="note-privacy" id="visibility-tip"><i data-icon="lock"></i><span>仅自己可见 · 本机</span></span>
+    <button type="button" class="end-edit" hidden>取消</button>
+    <button type="submit" class="note-save" title="Ctrl / ⌘ + Enter" disabled><span>写入</span><i data-icon="arrow"></i></button>
+  </div>
+  <div class="note-notice" role="status" hidden>
+    <span></span><button type="button" class="note-retry" hidden>重试</button>
+    <button type="button" class="copy-note" hidden>复制文字</button>
+  </div>
+</form>
+<button type="button" class="pick-notes"><i data-icon="reveal"></i>挑选公开</button>
+<dialog class="journal-sheet" id="local-data" aria-labelledby="local-h">
+  <header><h2 id="local-h">本机数据</h2><button class="close" data-close aria-label="关闭本机数据"><i data-icon="cross"></i></button></header>
+  <div class="sheet-body">
+    <p>随记和草稿只存在当前浏览器中，不会自动上传。共用同一浏览器资料的人也能读到。</p>
+    <p>切换网址、端口、离线文件或设备，记录可能不互通。清除网站数据、关闭隐私窗口可能丢失记录，请定期备份。</p>
+    <h3>导出备份</h3>
+    <p>包含全部随记正文、时间、类型和站点，不包含草稿或公开选择。JSON 文件未加密，请私下保管。</p>
+    <button class="sheet-key backup-notes"><i data-icon="save"></i>备份到本机</button>
+    <h3>导入备份</h3>
+    <p>只添加不重复的记录，全部按私密保存，保留本机已有内容。</p>
+    <input type="file" accept=".json,application/json" id="backup-file" hidden>
+    <button class="sheet-key load-backup"><i data-icon="add"></i>选择 JSON 文件</button>
+    <p class="backup-result" role="status"></p>
+  </div>
+  <footer hidden><button data-close>取消</button><button class="sheet-primary import-notes">确认导入</button></footer>
+</dialog>
+<dialog class="journal-sheet" id="remove-note" aria-labelledby="remove-h">
+  <header><h2 id="remove-h">删除这条随记？</h2><button class="close" data-close aria-label="关闭删除提示"><i data-icon="cross"></i></button></header>
+  <div class="sheet-body">
+    <p>删除后无法在本机恢复。已导出的文件不会同步更改。</p>
+    <div class="remove-example"></div>
+    <p class="remove-result" role="status"></p>
+  </div>
+  <footer><button data-close>取消</button><button class="sheet-primary confirm-removal">确认删除</button></footer>
+</dialog>
+<dialog class="journal-sheet" id="edition" aria-labelledby="edition-h">
+  <header><h2 id="edition-h">挑选公开</h2><button class="close" data-close aria-label="取消生成公开版"><i data-icon="cross"></i></button></header>
+  <div class="edition-head">
+    <p class="edit-instructions">新随记默认私密。只勾选希望访客读到的内容。</p>
+    <p class="preview-instructions" hidden>以下是访客能读到的全部随记。生成文件后，需自行发布或替换旧文件。已流传的副本无法远程撤回。</p>
+    <div class="edition-tools">
+      <button class="selection-count" aria-pressed="false" title="只看勾选的记录"></button>
+      <button class="unselect">全部取消</button>
+    </div>
+  </div>
+  <div class="sheet-body" tabindex="-1">
+    <ol class="edition-list"></ol>
+    <div class="edition-empty" role="status" hidden></div>
+  </div>
+  <div class="edition-error" role="alert" hidden></div>
+  <footer>
+    <button class="edition-cancel" data-close>取消</button>
+    <button class="edition-back" hidden>重新挑选</button>
+    <button class="sheet-primary edition-preview">预览公开版<i data-icon="next"></i></button>
+    <button class="sheet-primary edition-save" hidden>生成公开版<i data-icon="save"></i></button>
+  </footer>
+</dialog>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 200">
+  <defs>
+    <linearGradient id="clasp-silver" x2="1" y2=".2">
+      <stop stop-color="#585f67"/><stop offset=".08" stop-color="#c3c8c9"/>
+      <stop offset=".14" stop-color="#fff"/><stop offset=".29" stop-color="#6f7781"/>
+      <stop offset=".35" stop-color="#fafbf9"/><stop offset=".42" stop-color="#a9b0b5"/>
+      <stop offset=".64" stop-color="#eef0ed"/><stop offset=".73" stop-color="#6a737b"/>
+      <stop offset=".84" stop-color="#d6d8d9"/><stop offset=".9" stop-color="#fafaf7"/>
+      <stop offset="1" stop-color="#6c717b"/>
+    </linearGradient>
+    <linearGradient id="clasp-dark" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#858e92"/><stop offset=".05" stop-color="#484d53"/>
+      <stop offset=".34" stop-color="#24292f"/><stop offset=".75" stop-color="#14161a"/>
+      <stop offset="1" stop-color="#30343a"/>
+    </linearGradient>
+    <linearGradient id="clasp-round" x2="0" y2="1">
+      <stop stop-color="#15191e"/><stop offset=".2" stop-color="#fafcfb"/><stop offset=".41" stop-color="#b0b4ba"/>
+      <stop offset=".6" stop-color="#6c747e"/><stop offset=".75" stop-color="#e6e9e9"/><stop offset="1" stop-color="#3a4149"/>
+    </linearGradient>
+    <pattern id="clasp-rib" width="5" height="2" patternUnits="userSpaceOnUse"><path d="M1 0v2" stroke="#080b0f" stroke-width="3"/></pattern>
+  </defs>
+  <g stroke-width="2.4" stroke="#1b1e22">
+    <path d="M52 13H138Q155 13 155 32V65Q155 92 120 98H70Q35 92 35 65V32Q35 13 52 13ZM55 24Q46 24 46 33V64Q46 81 73 87H117Q144 81 144 64V33Q144 24 135 24Z" fill-rule="evenodd" fill="url(#clasp-silver)"/>
+    <rect x="42" y="12" width="106" height="61" rx="8" fill="url(#clasp-dark)"/>
+    <rect x="49" y="17" width="92" height="32" rx="2" stroke-width="1.5" fill="url(#clasp-rib)"/>
+    <path d="M52 57H138" stroke="#777c83" stroke-width="2"/>
+    <rect x="69" y="72" width="52" height="33" rx="10" fill="url(#clasp-silver)"/>
+    <rect x="82" y="91" width="26" height="54" rx="5" fill="url(#clasp-silver)"/>
+    <rect x="71" y="95" width="48" height="17" rx="4" fill="url(#clasp-round)"/>
+    <path d="M67 116Q62 116 62 124L68 172Q70 184 83 184H107Q120 184 122 172L128 124Q128 116 123 116Z" fill="url(#clasp-dark)"/>
+    <path d="M71 163V128H119V163Q118 178 106 178H84Q72 178 71 163Z" fill="url(#clasp-silver)"/>
+    <circle cx="95" cy="151" r="13" fill="url(#clasp-round)"/>
+    <circle cx="95" cy="151" r="6" fill="#434a53"/>
+    <path d="M88 158l14-14" stroke="#171c21" stroke-width="3"/>
+    <path d="M67 125H123" stroke="#bfc4c7"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 76" fill="none">
+  <defs>
+    <linearGradient id="clip-steel" x2="1" y2=".19">
+      <stop stop-color="#414954"/><stop offset=".05" stop-color="#969da0"/><stop offset=".13" stop-color="#eef0ee"/>
+      <stop offset=".26" stop-color="#b5babf"/><stop offset=".41" stop-color="#848c93"/><stop offset=".6" stop-color="#b9c0c4"/>
+      <stop offset=".89" stop-color="#f6f5ed"/><stop offset=".95" stop-color="#8d9296"/><stop offset="1" stop-color="#5f6870"/>
+    </linearGradient>
+    <linearGradient id="clip-tube" x2="0" y2="1">
+      <stop stop-color="#b9c4c8"/><stop offset=".053" stop-color="#5e676a"/><stop offset=".18" stop-color="#e8edec"/>
+      <stop offset=".33" stop-color="#f6f6ee"/><stop offset=".39" stop-color="#9eaaae"/><stop offset=".59" stop-color="#666f76"/>
+      <stop offset=".9" stop-color="#313e48"/><stop offset=".92" stop-color="#959ba3"/><stop offset="1" stop-color="#4c555a"/>
+    </linearGradient>
+    <linearGradient id="clip-face" x2="0" y2="1">
+      <stop stop-color="#3d4952"/><stop offset=".17" stop-color="#23272d"/><stop offset=".47" stop-color="#15191e"/>
+      <stop offset=".52" stop-color="#495056"/><stop offset=".68" stop-color="#272d32"/><stop offset=".93" stop-color="#101316"/><stop offset="1" stop-color="#363b3f"/>
+    </linearGradient>
+    <pattern id="clip-flute" patternUnits="userSpaceOnUse" width="3" height="5">
+      <path fill="#e3e3dd" d="M0 0H1V5H0Z"/>
+    </pattern>
+  </defs>
+  <path d="M32 54l12-24h70l14 24" stroke="#0c1215" stroke-width="16"/>
+  <path d="M42 28 46 8Q47 2 55 2h50q8 0 9 6l4 20-22 3H64Z" fill="url(#clip-steel)" stroke="#3d474d" stroke-width="1.6"/>
+  <path d="m47 29 4-18q.4-3 5-3h48q4 0 5 3l4 18Z" fill="#222b35" stroke="#717782"/>
+  <circle fill="#1d242c" stroke="#f2f3ee" stroke-width="1.5" cx="80" cy="13" r="5.9"/>
+  <path d="M30 49 41 25h78l11 24" fill="url(#clip-steel)" stroke="#1c2327" stroke-width="1.8"/>
+  <path d="M39 46 50 21h60l11 25" fill="#283039" stroke="url(#clip-steel)" stroke-width="3.2"/>
+  <path d="M47 20h66l5 14H42Z" fill="#161c22"/>
+  <rect x="26" y="31" width="108" height="14" rx="2" stroke="#141920" stroke-width="1.6" fill="url(#clip-tube)"/>
+  <path stroke="#10161a" stroke-width="2.2" d="M47 31v14m5-14v14m56-14v14m5-14v14"/>
+  <path d="M26 46H134L151 69H9Z" fill="url(#clip-steel)" stroke="#141920" stroke-width="1.4"/>
+  <rect x="4" y="56" width="152" height="17" rx="2.6" fill="url(#clip-face)" stroke="#0d1418" stroke-width="1.8"/>
+  <path d="M7 57h146" stroke="#929ca2" stroke-width="1.3"/>
+  <path d="M8 71h144" stroke="url(#clip-steel)" stroke-width="2"/>
+  <path d="M13 61h134v6H13Z" fill="url(#clip-flute)" opacity=".45"/>
+  <path d="M60 61h39v6H60Z" fill="#ffdf09"/>
+  <path d="M31 45h98v6H31Z" fill="#121b24" opacity=".2"/>
+</svg>
